@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Skill Tracker</title>
+</head>
+
+<body style="margin:0;font-family:Arial;background:linear-gradient(135deg,navy,darkslategray);min-height:100vh;padding:20px;">
+
+<div style="max-width:850px;margin:auto;background:white;padding:20px;border-radius:15px;box-shadow:0 0 15px gray;">
+
+<h1 style="text-align:center;color:navy;">
+Student Details
+</h1>
+
+<p style="text-align:center;color:gray;">
+Manage student skills using es6 concepts and DOM manipulation
+</p>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
+
+<input id="name" type="text" placeholder="Enter Student Name"
+style="padding:10px;border:1px solid gray;border-radius:8px;width:180px;">
+
+<input id="branch" type="text" placeholder="Enter Branch"
+style="padding:10px;border:1px solid gray;border-radius:8px;width:180px;">
+
+<input id="skill" type="text" placeholder="Enter Skill"
+style="padding:10px;border:1px solid gray;border-radius:8px;width:180px;">
+
+<button onclick="addStudent()"
+style="padding:10px 20px;border:none;background:blue;color:white;border-radius:8px;cursor:pointer;">
+Add Student
+</button>
+
+</div>
+
+<h3 style="text-align:center;margin-top:20px;">
+Total Students :
+<span id="count">0</span>
+</h3>
+
+<div id="cards"
+style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px;">
+</div>
+
+</div>
+
+<script>
+
+let students=[];
+
+// add student details
+const addStudent=()=>{
+
+let n=document.getElementById("name").value;
+let b=document.getElementById("branch").value;
+let s=document.getElementById("skill").value;
+
+if(n=="" || b=="" || s==""){
+alert("fill all fields");
+return;
+}
+
+let stu={
+name:n,
+branch:b,
+skill:s
+};
+
+students.push(stu);
+
+showStudents();
+
+document.getElementById("name").value="";
+document.getElementById("branch").value="";
+document.getElementById("skill").value="";
+}
+
+// display student cards
+const showStudents=()=>{
+
+let box=document.getElementById("cards");
+
+box.innerHTML="";
+
+students.forEach((x,i)=>{
+
+box.innerHTML+=`
+
+<div style="
+background:whitesmoke;
+padding:15px;
+border-radius:12px;
+box-shadow:0 0 10px silver;
+">
+
+<h3 style="color:navy;">
+${x.name}
+</h3>
+
+<p>
+<b>Branch :</b> ${x.branch}
+</p>
+
+<p>
+<b>Skill :</b> ${x.skill}
+</p>
+
+<button onclick="deleteStudent(${i})"
+style="
+background:red;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:6px;
+cursor:pointer;
+">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("count").innerText=students.length;
+
+}
+
+// delete student card
+const deleteStudent=(i)=>{
+
+students.splice(i,1);
+
+showStudents();
+
+}
+
+</script>
+
+</body>
+</html>
